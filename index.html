@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FloraDesk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen flex flex-col bg-stone-50 text-stone-800">
+
+    <header class="bg-white border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 text-lg font-bold text-green-700">
+                <span>FloraDesk</span>
+                <span>🌿</span>
+            </a>
+
+            <nav aria-label="Navigation principale" class="flex items-center gap-6 text-sm font-medium text-stone-600">
+                <a href="#kpis" class="hover:text-green-700 transition">Tableau de bord</a>
+                <a href="#inventaire" class="hover:text-green-700 transition">Inventaire</a>
+                <button id="open-add-modal" type="button"
+                    class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition">
+                    + Ajouter
+                </button>
+            </nav>
+        </div>
+    </header>
+
+  <div class="min-h-screen flex flex-col md:flex-row bg-stone-50 text-stone-800">
+
+  <aside class="w-full md:w-64 bg-green-950 text-white flex flex-col shrink-0">
+    <div class="p-6 flex items-center gap-2 text-xl font-bold">
+      <span>🌿</span>
+      <span>FloraDesk</span>
+    </div>
+
+    <nav aria-label="Navigation principale" class="flex-1 px-4 pb-6 space-y-1">
+      <a href="#kpis" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-green-700 text-white font-medium">
+        <span>🏠</span>
+        <span>Tableau de bord</span>
+      </a>
+      <a href="#inventaire" class="flex items-center gap-3 px-4 py-3 rounded-lg text-green-100 hover:bg-green-900 transition">
+        <span>🌱</span>
+        <span>Plantes</span>
+      </a>
+      <a href="#meteo" class="flex items-center gap-3 px-4 py-3 rounded-lg text-green-100 hover:bg-green-900 transition">
+        <span>⛅</span>
+        <span>Météo</span>
+      </a>
+      <a href="#parametres" class="flex items-center gap-3 px-4 py-3 rounded-lg text-green-100 hover:bg-green-900 transition">
+        <span>⚙️</span>
+        <span>Paramètres</span>
+      </a>
+    </nav>
+  </aside>
+
+  <main class="flex-1 p-6 md:p-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <article class="bg-white p-5 rounded-xl border border-stone-200">
+          <p id="kpi-references" class="text-2xl font-bold text-stone-900"></p>
+          <p class="text-sm text-stone-500">Références</p>
+        </article>
+
+        <article class="bg-white p-5 rounded-xl border border-stone-200">
+          <p id="kpi-quantity" class="text-2xl font-bold text-stone-900"></p>
+          <p class="text-sm text-stone-500">Qté totale</p>
+        </article>
+
+        <article class="bg-white p-5 rounded-xl border border-stone-200">
+          <p id="kpi-value" class="text-2xl font-bold text-stone-900"></p>
+          <p class="text-sm text-stone-500">Valeur totale</p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+</div>
+    <footer class="bg-white border-t border-stone-200 mt-auto">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-center gap-2 text-sm text-stone-500">
+            <p>&copy; 2026 FloraDesk — Gestion de Pépinière</p>
+            <p>Données météo par <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer"
+                    class="underline hover:text-green-700 justify-between">Open-Meteo</a></p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
