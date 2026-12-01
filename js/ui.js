@@ -1,39 +1,63 @@
-import { initSidebar } from "./menu.js";
+function renderPlants(plants) {
+  const container = document.getElementById('plants-container');
+  const emptyMsg = document.getElementById('empty-msg');
 
-initSidebar();
-
-export function renderKPIs(plants) {
-  let totalQty = 0;
-  let totalVal = 0;
-
-  for (const p of plants) {
-    totalQty += p.quantity;
-    totalVal += p.quantity * p.price;
+  if (!plants || plants.length === 0) {
+    container.innerHTML = '';
+    emptyMsg.classList.remove('hidden');
+    return;
   }
 
-  document.getElementById("kpi-references").textContent = plants.length;
-  document.getElementById("kpi-quantity").textContent = totalQty;
-  document.getElementById("kpi-value").textContent = totalVal + " MAD";
-}
+  emptyMsg.classList.add('hidden');
 
-export function renderPlants(plants) {
-  const grid = document.getElementById("plants-grid");
-  let html = "";
+  container.innerHTML = plants.map(p => {
+    const img = p.image && p.image.trim()
 
-  for (const p of plants) {
-    html += `
-      <article class="bg-white p-4 rounded-xl border border-stone-200">
-        <img src="${p.image}" alt="${p.name}" class="h-40 w-full object-cover rounded-lg mb-3" />
-        <h3 class="font-bold text-stone-900">${p.name}</h3>
-        <p class="text-xs text-stone-500">${p.category}</p>
-        <div class="mt-2 flex justify-between items-center text-sm">
-          <span class="font-bold text-green-700">${p.price} MAD</span>
-          <span>Stock : ${p.quantity}</span>
+    const alertBadge = p.quantity < 6
+      ? `<span class="bg-red-100 text-red-700 text-xs px-1.5 py-0.5 rounded font-semibold ml-1">Stock critique</span>` 
+      : '';
+
+    return `
+      <div class="bg-white border border-gray-300 rounded p-3 flex flex-col justify-between">
+        <div>
+          <img src="${img}" alt="${p.name}" class="w-full h-36 object-cover rounded mb-2 bg-gray-100" />
+          <h3 class="font-bold">${p.name}</h3>
+          <p class="text-xs text-gray-500">${p.scientificName}</p>
+          <p class="text-xs text-green-700 mt-1">${p.category} - ${p.exposition}</p>
         </div>
-        ${p.quantity <= 5 ? `<span class="inline-block mt-2 bg-red-100 text-red-700 text-xs px-2 py-0.5 rounded">Stock critique</span>` : ""}
-      </article>
+        <div class="mt-3 pt-2 border-t border-gray-200">
+          <p class="font-bold">${p.price} DH</p>
+          <p class="text-sm mb-2">Stock: ${p.quantity} ${alertBadge}</p>
+          <div class="flex gap-2">
+            <button onclick="editPlant('${p.id}')" class="bg-yellow-400 px-2 py-1 rounded text-xs flex-1 font-medium">Modifier</button>
+            <button onclick="deletePlant('${p.id}')" class="bg-red-500 text-white px-2 py-1 rounded text-xs flex-1 font-medium">Supprimer</button>
+          </div>
+        </div>
+      </div>
     `;
-  }
-
-  grid.innerHTML = html;
+  }).join('');
 }
+
+function updateKPIs(plants) {
+  const totalRef = plants.length;
+  const totalQty = plants.reduce((sum, p) => sum + Number(p.quantity), 0);
+  const totalVal = plants.reduce((sum, p) => sum + (Number(p.price) * Number(p.quantity)), 0);
+
+  document.getElementById('kpi-ref').textContent = totalRef;
+  document.getElementById('kpi-qty').textContent = totalQty;
+  document.getElementById('kpi-val').textContent = `${totalVal} DH`;
+}
+
+function openForm() {
+  document.getElementById('plantModal').classList.remove('hidden');
+}
+
+function closeForm() {
+  document.getElementById('plantModal').classList.add('hidden');
+  document.getElementById('plant-form').reset();
+  document.getElementById('plant-id').value = '';
+}
+
+document.getElementById('plantModal').addEventListener('click', function(e) {
+  if (e.target === this) closeForm();
+});

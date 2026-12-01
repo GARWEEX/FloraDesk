@@ -1,5 +1,13 @@
-export async function fetchPlants() {
-  const res = await fetch("./data/plants.json");
-  const data = await res.json();
-  return data.plants;
+async function fetchPlantsData() {
+  try {
+    const response = await fetch('./data/plants.json');
+    if (!response.ok) {
+      throw new Error(`Erreur HTTP: ${response.status}`);
+    }
+    const data = await response.json();
+    return data.plants || [];
+  } catch (error) {
+    console.error("Erreur lors du chargement des plantes :", error);
+    return [];
+  }
 }

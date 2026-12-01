@@ -1,10 +1,7 @@
-import { fetchPlants } from "./api.js";
-import { renderKPIs, renderPlants } from "./ui.js";
+let allPlants = [];
 
-async function start() {
-  const plants = await fetchPlants();
-  renderKPIs(plants);
-  renderPlants(plants);
-}
-
-start(); 
+document.addEventListener('DOMContentLoaded', async () => {
+  allPlants = await fetchPlantsData();
+  renderPlants(allPlants);
+  updateKPIs(allPlants);
+});
