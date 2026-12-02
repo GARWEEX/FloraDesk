@@ -1,3 +1,4 @@
+//api
 async function fetchPlantsData() {
   try {
     const response = await fetch('./data/plants.json');
