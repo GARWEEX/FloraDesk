@@ -37,9 +37,10 @@
     <section class="bg-white p-4 border border-gray-300 rounded">
       <h2 class="font-bold mb-2">⛅ Météo de la pépinière</h2>
       <div class="flex gap-2 mb-2">
-        <input type="text" id="city-input" placeholder="Ville (ex: Safi, Rabat...)" class="border border-gray-300 p-2 rounded flex-1" />
-        <button class="bg-green-700 text-white px-4 py-2 rounded">Voir météo</button>
+        <input type="text" id="city-input" value="" placeholder="Ville (ex: Safi, Rabat...)" class="border border-gray-300 p-2 rounded flex-1" />
+        <button type="button" id="weather-btn" class="bg-green-700 text-white px-4 py-2 rounded">Voir météo</button>
       </div>
+      <div id="weather-box" class="text-sm text-gray-700"></div>
     </section>
 
     <section class="bg-white p-4 border border-gray-300 rounded flex flex-col md:flex-row gap-2">
@@ -117,7 +118,7 @@
           <p id="err-price" class="text-red-500 text-xs mt-1"></p>
         </div>
         <div class="md:col-span-2">
-          <label for="image" class="block text-sm mb-1">URL Image Optionnelle</label>
+          <label for="image" class="block text-sm mb-1">URL Image Optionnelle</labjel>
           <input type="text" id="image" class="w-full border border-gray-300 p-2 rounded" />
           <p id="err-image" class="text-red-500 text-xs mt-1"></p>
         </div>
@@ -139,6 +140,7 @@
 <script src="js/menu.js"></script>
 <script src="js/app.js"></script>
 <script src="js/modal.js"></script>
+<script src="js/metheo.js"></script>
 
 </body>
 </html>   
