@@ -1,17 +1,19 @@
 //array
 let allPlants = [];
+const STORAGE_KEY = 'floradesk_plants';
 
 document.addEventListener('DOMContentLoaded', async () => {
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) {
     allPlants = JSON.parse(saved);
   } else {
-    allPlants = await fetchPlantsData()
+    allPlants = await fetchPlantsData();
     savePlantes();
   }
   renderPlants(allPlants);
   updateKPIs(allPlants);
 });
+
 function filterPlants() {
     const searchValue = document.getElementById('search-input').value.toLowerCase().trim();
     const categoryValue = document.getElementById('filter-category').value;
@@ -28,14 +30,12 @@ function filterPlants() {
         filtered.sort((a, b) => a.name.localeCompare(b.name));
     } else if (sortValue === 'name-desc') {
         filtered.sort((a, b) => b.name.localeCompare(a.name));
-
     } else if (sortValue === 'price-asc') {
         filtered.sort((a, b) => a.price - b.price);
     } else if (sortValue === 'price-desc') {
         filtered.sort((a, b) => b.price - a.price);
     } else if (sortValue === 'qty-asc') {
         filtered.sort((a, b) => a.quantity - b.quantity);
-
     }
     renderPlants(filtered);
 }
@@ -44,12 +44,14 @@ function filterPlants() {
 document.getElementById('search-input').addEventListener('input', filterPlants);
 document.getElementById('filter-category').addEventListener('change', filterPlants);
 document.getElementById('sort-select').addEventListener('change', filterPlants);
-const STORAGE_KEY = 'floradesk_plants';
+
 function savePlantes() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(allPlants));
 }
+
 document.getElementById('plant-form').addEventListener('submit', (e) => {
   e.preventDefault();
+  if (!validateForm()) return;
 
   const id = document.getElementById('plant-id').value;
   const plantData = {
@@ -75,6 +77,7 @@ document.getElementById('plant-form').addEventListener('submit', (e) => {
   updateKPIs(allPlants);
   closeForm();
 });
+
 //editPlant
 function editPlant(id) {
   const p = allPlants.find(item => item.id === id);
@@ -92,6 +95,7 @@ function editPlant(id) {
 
   openForm();
 }
+
 //delete
 function deletePlant(id) {
   if (!confirm('Supprimer cette plante ?')) return;
