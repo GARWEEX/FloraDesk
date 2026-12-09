@@ -1,5 +1,4 @@
-//modal de botton ajoute
-function renderPlants(plants) {
+export function renderPlants(plants) {
   const container = document.getElementById('plants-container');
   const emptyMsg = document.getElementById('empty-msg');
 
@@ -12,10 +11,10 @@ function renderPlants(plants) {
   emptyMsg.classList.add('hidden');
 
   container.innerHTML = plants.map(p => {
-    const img = p.image && p.image.trim()
+    const img = p.image && p.image.trim();
 
     const alertBadge = p.quantity < 6
-      ? `<span class="bg-red-100 text-red-700 text-xs px-1.5 py-0.5 rounded font-semibold ml-1">Stock critique</span>` 
+      ? `<span class="bg-red-100 text-red-700 text-xs px-1.5 py-0.5 rounded font-semibold ml-1">Stock critique</span>`
       : '';
 
     return `
@@ -26,12 +25,12 @@ function renderPlants(plants) {
           <p class="text-xs text-gray-500">${p.scientificName}</p>
           <p class="text-xs text-green-700 mt-1">${p.category} - ${p.exposition}</p>
         </div>
-          <p class="font-bold">${p.price} DH</p>
-          <p class="text-sm mb-2">Stock: ${p.quantity} ${alertBadge}</p>
-          <div class="flex gap-2">
-            <button onclick="editPlant('${p.id}')" class="bg-yellow-400 px-2 py-1 rounded text-xs flex-1 font-medium">Modifier</button>
-            <button onclick="deletePlant('${p.id}')" class="bg-red-500 text-white px-2 py-1 rounded text-xs flex-1 font-medium">Supprimer</button>
-          </div>
+        <p class="font-bold">${p.price} DH</p>
+        <p class="text-sm mb-2">Stock: ${p.quantity} ${alertBadge}</p>
+        <div class="flex gap-2">
+          <button onclick="editPlant('${p.id}')" class="bg-yellow-400 px-2 py-1 rounded text-xs flex-1 font-medium">Modifier</button>
+          <button onclick="deletePlant('${p.id}')" class="bg-red-500 text-white px-2 py-1 rounded text-xs flex-1 font-medium">Supprimer</button>
+        </div>
       </div>
     `;
   }).join('');

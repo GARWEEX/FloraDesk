@@ -1,4 +1,4 @@
-async function getWeather() {
+export async function getWeather() {
   const city = document.getElementById('city-input').value;
   const box = document.getElementById('weather-box');
   box.textContent = 'Chargement...';

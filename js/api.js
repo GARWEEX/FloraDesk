@@ -1,5 +1,4 @@
-//api
-async function fetchPlantsData() {
+export async function fetchPlantsData() {
   try {
     const response = await fetch('./data/plants.json');
     if (!response.ok) {
